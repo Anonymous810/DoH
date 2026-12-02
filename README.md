@@ -7,12 +7,16 @@ In this work, we characterize this class of indirect data interference attacks o
 To address this problem, we propose Dominance over Headers (DoH), a backward-compatible paradigm that enables servers to restrict sensitive data to specific extensions. Doh leverages simple HTTPS header annotations and symmetric cryptography, enforced by the browser, to ensure that only designated extensions can access protected responses. This prevents other co-installed extensions from observing or tampering with security-sensitive data, while keeping content available to the browser and user.
 
 ## Directory Structure
-
-    ├── imgs
-    ├── src
+    ├── DoH_chrome_141.0.7355.0_version_(old)
     │   ├── chrome
     |   |   └── browser
     |   |       └── extensions
+    │   └── extensions
+    │       └── browser
+    |           └── apis
+    |               └── web_request
+    ├── imgs
+    ├── src
     │   └── extensions
     │       └── browser
     |           └── apis
@@ -97,13 +101,14 @@ To address this problem, we propose Dominance over Headers (DoH), a backward-com
 
 ### Further Details
 
-- src - This directory contains only the DoH modified Chromium files. It represents the src directory in a Chromium build and mimics the actual directory structure of Chromium. As such, the layout of this directory helps locate the files that must be replaced within the actual Chromium build.
+- src - This directory contains only the DoH-modified Chromium files. It represents the src directory in a Chromium build and mimics the actual directory structure of Chromium. As such, the layout of this directory helps locate the files that must be replaced within the actual Chromium build.
+- DoH_chrome_141.0.7355.0_version_(old) - This directory contains an old implementation of the DoH prototype for an older version of Chromium with a slightly different structure
 - test_extensions - This directory contains all of the test extensions used throughout this work. A quick summary of each extension can be found in the [Test Extension Summary](#test-extensions-summary) section.
 - test_networks - This directory contains all the test networks used throughout this work. A summary of each network and what devices exist in each network can be found in the [Test Networks Summary](#test-networks-summary) section.
 
 ## Setting Up the Chromium Prototype
 
-We built DoH atop Chromium Version 141.0.7355.0. As such, in order to test DoH's prototype, you will first need to install Chromium's development build. Chromium's install instructions can be found on the Chromium Docs server [here](https://chromium.googlesource.com/chromium/src/+/main/docs/linux/build_instructions.md). However, due to the rapid release cycle of modern browsers, Chromium has been updated several times over the course of this work. While DoH's underlying design will work in these newer systems, changes with Chromium's internal structure prevent our implementations from being directly transferable. Due to this, you will all need to revert to a prior Chromium build for testing. The instructions on how to revert Chromium are also available in Chromium's documentation [here](https://chromium.googlesource.com/chromium/src/+/main/docs/building_old_revisions.md). For ease, we also describe how to install and configure Chromium. It is important to note that we specifically discuss the instructions for installing Chromium on Linux. Instructions for other operating systems can be found [here](https://chromium.googlesource.com/chromium/src/+/main/docs/get_the_code.md).
+We built DoH atop Chromium Version 141.0.7355.0. As such, in order to test DoH's prototype, you will first need to install Chromium's development build. Chromium's installation instructions can be found on the Chromium Docs server [here](https://chromium.googlesource.com/chromium/src/+/main/docs/linux/build_instructions.md). However, due to the rapid release cycle of modern browsers, Chromium has been updated several times over the course of this work. While DoH's underlying design will work in these newer systems, changes to Chromium's internal structure prevent our implementations from being directly transferable. Due to this, you will all need to revert to a prior Chromium build for testing. The instructions on how to revert Chromium are also available in Chromium's documentation [here](https://chromium.googlesource.com/chromium/src/+/main/docs/building_old_revisions.md). For ease, we also describe how to install and configure Chromium. It is important to note that we specifically discuss the instructions for installing Chromium on Linux. Instructions for other operating systems can be found [here](https://chromium.googlesource.com/chromium/src/+/main/docs/get_the_code.md).
 
 ### System Requirements
 
@@ -177,13 +182,13 @@ This will then begin building the browser. As it is the first time Chromium is b
 
 ### Reverting Chromium
 
-Now that you have the newest version of Chromium downloaded (and potentially built), it's time to roll back to version 141.0.7355.0.
+Now that you have the newest version of Chromium downloaded (and potentially built), it's time to roll back to version 160.0.8174.0.
 
 #### Revert `depot_tools` (**If Necessary**)
 
 More modern versions of `depot_tools` may be compatible with Chromium 141.0.7355.0. However, if you encounter an issue with any of the `depot_tool` commands (or just to be safe), you may need to roll the tools back to an earlier version that is in line with our target Chromium build. To do this, navigate to the `depot_tools` directory and run:
 
-    git checkout $(git rev-list -n 1 --before="2025-13-08 03:59:07 -0700" main)
+    git checkout $(git rev-list -n 1 --before="2026-20-11 03:59:07 -0700" main)
     export DEPOT_TOOLS_UPDATE=0
 
 This will roll the tools back to the original version of the tools used when implementing DoH. Along with this, setting `DEPOT_TOOLS_UPDATE=0` simply prevents later steps from updating the `depot_tools` directory back to the current version.
@@ -220,7 +225,7 @@ Regardless of prior builds, reverting the browser will require the whole reposit
 
      out/Default/chrome
 
-Once the browser opens, you can check that you are running the correct version by clicking the three dots at the top right corner of the screen and selecting "About Chromium". On the next page, the Chromium version should be listed as 141.0.7355.0.
+Once the browser opens, you can check that you are running the correct version by clicking the three dots at the top right corner of the screen and selecting "About Chromium". On the next page, the Chromium version should be listed as 160.0.8174.0.
 
 #### Fixing Crashes 
 
