@@ -1,0 +1,12 @@
+{
+    "name": "Server 1 (Multiple Elements)",
+    "version": "4.29.26",
+    "description": "A simple web server to test how the number of encrypted elements impacts server performance",
+    "main": "app.js",
+    "dependencies": {
+        "crypto": "",
+	"express": "",
+	"fs": "",
+	"https": ""
+    }
+}

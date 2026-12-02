@@ -1,0 +1,14 @@
+{
+   "name": "Web Server",
+   "Version": "4.29.26",
+   "description": "A simple web server for testing WebEnclave attacks against arbitrarily sized enclaves",
+   "main": "common.js",
+   "dependencies": {
+       "body-parser": "",
+       "cookie-parser": "",
+       "cypto": "",
+       "express": "",
+       "fs": "",
+       "mysql2": ""
+   }
+}

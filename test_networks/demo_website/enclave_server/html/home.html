@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Floof, Beans, Claws, Whiskers | Purrrsuit Online | Purrrsuit.com</title>
+    </head>
+    <body style="margin: 0px;">
+        <header style="width: 100%; display: block; background-color: #5214cc; height: 100%;">
+            <div style="margin: 0px auto; padding: 0 1.5rem; min-height: 60px; display: flex; max-width: 1440px; justify-content: space-between; align-items: center;">
+                    <img style="gap: 8px; align-items: center; justify-content: flex-start; display: flex; height: 24px;" src="/media/textless_logo.png"/>
+                <div style="justify-content: flex-end; display: flex; align-items: center;">
+                    <a style="color: #FFF; font-weight: 600; font-size: .875rem; line-height: 1.25rem; letter-spacing: 0rem; " onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'" href="/logout">Sign out</a>
+                </div>
+            </div>
+            <div style="margin: 0px auto; max-width: 1440px; padding-bottom: 15px;">
+                <button style="background-color: #6e30eb; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Accounts</button>
+                <button style="background-color: #5214cc; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Pay & transfer</button>
+                <button style="background-color: #5214cc; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Plan & track</button>
+                <button style="background-color: #5214cc; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Investments</button>
+                <button style="background-color: #5214cc; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Benefits & travel</button>
+                <button style="background-color: #5214cc; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Security & privacy</button>
+                <button style="background-color: #5214cc; color: #FFF; border-style: none; font-size: 1rem; margin-right: 20px; font-weight: 600;" onMouseOver="this.style.backgroundColor='#3b0d97'" onMouseOut="this.style.backgroundColor='#5214cc'">Explore products</button>
+            </div>
+        </header>
+        <div style="background-color: #eceff1; height:100vh; padding-top: 24px">
+            <web-enclave>
+                <div id="accounts"></div>
+                <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+                <script extend final>
+                    ajax({url: "https://172.22.0.4/accounts", type: "GET", data: {}, headers: {"Content-Type": "application/x-www-form-urlencoded"}, credentials: false, success: (data, status) => {
+                        var account_div = document.getElementById("accounts");
+                        data = JSON.parse(data)
+                        
+                        if (data.length == 0) {
+                            account_div.appendChild(document.createTextNode("Nobody here but us chickens"))
+                        }else{
+                            for (var i=0; i < data.length; i++) {
+                                
+                                const account_info = document.createElement("div");
+                                account_info.style.margin = "0px auto 24px auto"; 
+                                account_info.style.maxWidth = "1440px";
+                                account_info.style.borderRadius = "8px"; 
+                                account_info.style.backgroundColor = "#FFF";
+                                account_info.style.border = "1px solid #d3d9de";
+                            
+                                var innerHTML = '<div style="font-size: 1rem; font-weight: 600; line-height: 1.5rem; padding: 16px 0px 16px 16px">' + data[i].account_type + '</div>';
+                                innerHTML += '<hr style="color: #eceff1;"><div style="color: #6e30eb; font-size: 1rem; font-weight: 600; line-height: 1.5rem; padding: 6px 16px 6px 16px">#' + data[i].account_num + '</div>';
+                                innerHTML += '<div style="font-size: 2.25rem; font-weight:600; padding: 0px 16px">$' + data[i].current_balance + '<div>';
+                                innerHTML += '<div style="font-size: 0.875rem; font-weight: 400; padding:6px 16px 16px 16px">Current balance</div>';
+                                account_info.innerHTML = innerHTML;
+                        
+                                account_div.appendChild(account_info);
+                            }
+                        }
+                    }});
+                </script>
+            </web-enclave>
+        </div>
+    </body>
+</html>

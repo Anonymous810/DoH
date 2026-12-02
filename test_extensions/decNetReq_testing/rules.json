@@ -1,0 +1,13 @@
+[{
+    "id": 1,
+    "priority": 1,
+    "action": {
+        "type": "modifyHeaders",
+        "responseHeaders": [{"header": "ExtKeys", "operation": "remove"}]
+    },
+    "condition": {
+        "urlFilter": "https://172.21.0.7/",
+        "resourceType": ["main_frame"]
+    }
+}]
+

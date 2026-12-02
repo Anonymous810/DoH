@@ -1,0 +1,13 @@
+{
+   "name": "Web Server",
+   "Version": "4.29.26",
+   "description": "A simple web server with WebEnclave support for testing",
+   "main": "common.js",
+   "dependencies": {
+       "body-parser": "",
+       "cypto": "",
+       "express": "",
+       "fs": "",
+       "mysql2": ""
+   }
+}

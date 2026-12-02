@@ -1,0 +1,253 @@
+//Verify TokenHash
+$we = {
+    mapVerifyHash: new Map(),
+    mapTabInfo: new Map(),
+    mapCookies: new Map(),
+    mapRuleIds: new Map(),
+    globalRuleId: 1
+}
+
+
+//Begin load from storage
+chrome.storage.local.get('COOKIE', function (items) {
+    console.log(items);
+
+    for (let k in items) {
+        $we.mapCookies.set(k, items[k]);
+    }
+
+});
+
+//process message
+chrome.runtime.onMessage.addListener(function (request, sender, sendResponse) {
+    let tabId = sender.tab.id;
+    let frameId = sender.frameId;
+    let url = sender.url;
+
+    let cmd = request['cmd'];
+
+    switch (cmd) {
+        case 'Verify': {
+            let res = $we.mapVerifyHash.get(`__${tabId}_${frameId}`);
+            console.log(`__${tabId}_${frameId} = ${res.token}`);
+            console.log(request);
+            if (!res || request['token'] != res['token']) {
+                chrome.tabs.update(tabId, {
+                    url: chrome.runtime.getURL('block.html')
+                });
+            }
+
+            //console.log("tabId: ", tabId);
+            $we.mapTabInfo.set(tabId, {
+                enclaveNum: request['num'],
+                frameId: frameId,
+                url: sender.url,
+                origin: request['origin']
+            });
+            //console.log("tabinfo init", $we.mapTabInfo.get(tabId));
+
+            //Pass
+            chrome.tabs.sendMessage(tabId, { cmd: "Init", tabId: tabId });
+
+            break;
+        }
+        default: {
+            console.log(request);
+            sendResponse({ cmd: 'Error' });
+        }
+    }
+
+});
+
+
+//Verify && fetch cookie
+function responseStartedCallback(details) {
+
+
+    //ignore local request
+    if (details.url.startsWith('chrome-extension')) {
+        return;
+    }
+
+
+    let tabId = details.tabId;
+    let frameId = details.frameId;
+    let xenclave;
+
+    details.responseHeaders.forEach(val => {
+        if (val.name.toLowerCase() === 'x-enclave') {
+            xenclave = val.value;
+        }
+    });
+
+    if (xenclave) {
+        $we.mapVerifyHash.set(`__${tabId}_${frameId}`, {
+            url: details.url,
+            token: xenclave
+        });
+    }
+
+    //process set-cookie inside enclaves
+    if (details['initiator'] == "null" && details['type'] != "main_frame") {
+        //console.log(details);
+
+        let arrCookies = [];
+        details.responseHeaders.forEach(val => {
+            if (val.name.toLowerCase() === 'set-cookie') {
+                arrCookies.push(val.value);
+            }
+        });
+
+        //process cookie
+        let ut = ~~(Date.now() / 1000);
+        for (let cookieStr of arrCookies) {
+
+            //for store
+            let cookieDetail = {};
+
+            let arrCookieStr = cookieStr.split(';');
+            let cookieKV = arrCookieStr[0].split('=');
+
+            cookieDetail['Name'] = cookieKV[0];
+            cookieDetail['Value'] = cookieKV[1];
+            cookieDetail['Domain'] = details.ip;
+
+            //process option
+            let arrOps = arrCookieStr.slice(1);
+            for (let ops of arrOps) {
+
+                let arrOpsKV = ops.split('=');
+                if (arrOpsKV.length == 2) {
+
+                    let opsK = arrOpsKV[0];
+                    let opsV = arrOpsKV[1];
+
+                    switch (opsK.trim().toLowerCase()) {
+                        case "expires": {
+                            if (!cookieDetail['expires']) {
+                                cookieDetail['expires'] = ~~(+new Date(opsV) / 1000)
+                            }
+                            break;
+                        }
+                        case "domain": {
+                            cookieDetail['Domain'] = opsV;
+                            break;
+                        }
+                        case "path": {
+                            cookieDetail['Path'] = opsV;
+                            break;
+                        }
+                        case "max-age": {
+                            //overwrite Expires setting
+                            cookieDetail['expires'] = ut + opsV;
+                            break;
+                        }
+                        case "samesite": {
+                            cookieDetail['SameSite'] = opsV;
+                            break;
+                        }
+
+                        default: {
+                            console.log(arrOpsKV);
+                        }
+                    }
+
+                }
+                else {
+                    cookieDetail[arrOpsKV[0].trim()] = true;
+                    //Secure, HttpOnly ...
+                    //Process if needed in the future
+                }
+
+            }
+
+            //add cookie to map
+            let arrCookieFromDomain = $we.mapCookies.get(cookieDetail['Domain']);
+            console.log("Domain: ", cookieDetail['Domain']);
+            if (arrCookieFromDomain) {
+
+                for (let i = 0; i < arrCookieFromDomain.length; i++) {
+                    if (arrCookieFromDomain[i].Name == cookieDetail.Name) {
+                        arrCookieFromDomain[i] = cookieDetail;
+                        cookieDetail = null;
+                        console.log('break');
+                        break;
+                    }
+                }
+
+                if (cookieDetail) {
+                    arrCookieFromDomain.push(cookieDetail);
+                }
+
+            }
+            else {
+                $we.mapCookies.set(cookieDetail['Domain'], [cookieDetail]);
+            }
+
+
+        }
+        
+        console.log("arrCookies: ", arrCookies);
+        if (arrCookies.length > 0){
+            let cookies = $we.mapCookies.get(details.ip);
+            let cookieHeader = "";
+            for (var i=0; i<cookies.length; i++){
+                let cookie = cookies[i];
+                cookieHeader += cookie["Name"] + "=" + cookie["Value"] + ";"
+            }
+        
+            console.log("The map: ", $we.mapRuleIds);
+            let ruleId = $we.mapRuleIds.get(details.ip);
+            console.log("pre id ", ruleId);
+            if (ruleId == undefined){
+                console.log("here");
+                ruleId = $we.globalRuleId;
+                $we.mapRuleIds.set(details.ip, ruleId);
+                $we.globalRuleId ++;
+            }
+            console.log("post id ", ruleId);
+        
+            let newRule = [{"id": ruleId,
+                            "action": {"type": "modifyHeaders", 
+                                       "requestHeaders": [{"header": "cookie", "operation": "append", "value": cookieHeader}]
+                            }, 
+                            "condition": {"urlFilter": details.ip + "||", 
+                                          "resourceTypes": ["sub_frame", "stylesheet", "script", "image", "font", "object", "xmlhttprequest", "ping", "csp_report", "media", "websocket", "webtransport", "webbundle", "other"], 
+                                          "initiatorDomains": ["null"]
+                            }
+            }];
+            
+            chrome.declarativeNetRequest.updateDynamicRules({"addRules": newRule, "removeRuleIds": [ruleId]}, () => {
+                chrome.declarativeNetRequest.getDynamicRules((rules) => {
+                    console.log("rules: ", rules);
+                })
+            });
+        }
+    }
+
+
+}
+chrome.webRequest.onResponseStarted.addListener(responseStartedCallback, { urls: ["<all_urls>"] }, ['responseHeaders', 'extraHeaders']);
+
+
+//process ignore
+function actionIgnoredCallback(details) {
+
+}
+chrome.webRequest.onActionIgnored.addListener(actionIgnoredCallback);
+
+
+//serialization of cookie map
+chrome.runtime.onSuspend.addListener(function () {
+
+    let cookieStore = Object.create(null);
+
+    for (let [k, v] of $we.mapCookies) {
+        cookieStore[k] = v;
+    }
+
+    chrome.storage.local.set(COOKIE, cookieStore);
+
+});
+
+

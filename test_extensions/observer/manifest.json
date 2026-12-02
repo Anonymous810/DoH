@@ -1,0 +1,14 @@
+{
+    "manifest_version": 3,
+    "name": "Ansem the Wise",
+    "version": "9.9.9",
+    "description": "Demonstrates that keys are only visible to the correct extensions",
+    "permissions": ["webRequest"],
+    "host_permissions": ["https://172.21.0.2/", "https://172.21.0.3/", "https://172.21.0.4/", "https://172.21.0.5/", "https://172.21.0.6/", "https://172.21.0.7/", "https://172.20.0.3/","https://172.20.0.4/","https://172.20.0.6/", "https://172.24.0.2/"],
+    "background": {
+	    "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": ""
+    }
+}

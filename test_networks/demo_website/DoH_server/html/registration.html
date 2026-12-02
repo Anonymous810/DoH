@@ -1,0 +1,115 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Floof, Beans, Claws, Whiskers | Purrrsuit Online | Purrrsuit.com</title>
+        <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+        <script type="text/javascript">
+            $(document).ready(function(){
+                //  The logic for the registration form 
+                $("#registrationForm").on("submit", function(event){
+                    event.preventDefault();
+                    var missing_vals = "";
+                    
+                    //  Ensure that all fields are filled out
+                    if ($("#firstName").val() === ""){
+                        missing_vals = missing_vals + "First Name ";
+                    }
+                    if ($("#lastName").val() === ""){
+                        missing_vals = missing_vals + "Last Name ";
+                    }
+                    if($("#usernameReg").val() === ""){
+                        missing_vals = missing_vals + "Username ";
+                    }
+                    if($("#passwordReg").val() === ""){
+                        missing_vals = missing_vals + "Password ";
+                    }
+                    
+                    //  Make sure the user actually knows their password
+                    if($("#passwordConf").val() === ""){
+                        missing_vals = missing_vals + "Password Confirmation ";
+                    }
+                    
+                    //  Error reporting
+                    if(!(missing_vals === "")){
+                        $("#status").html("Missing Required Fields: " + missing_vals);
+                        $("#status").css({"color": "red"});
+                    }else if($("#passwordReg").val() != $("#passwordConf").val()){
+                        $("#status").html("Passwords Dont Match");
+                        $("#status").css({"color": "red"});
+                    }else{
+                        //  Issue the ajax registration request
+                        var registrationData = $("#registrationForm").serialize();
+                        $("#registrationForm")[0].reset();
+                        $.post("registration", registrationData).done(function(data){
+                            const message = data.split("-");
+                            
+                            //  Display the returned message
+                            if(message[0].trim() === "Success") {
+                                $("#status").css({"color": "green"});
+                            }else{
+                                $("#status").css({"color": "red"});
+                            }
+                            $("#status").html(message[1].trim());
+                        });
+                    }    
+                });
+            });
+        </script>
+    </head>
+    <body style="margin: 0px;"> 
+        <header style="display: block;" role="banner">
+            <div style="background-color: #5214cc; height: 4.4rem; width: 100%; z-index: 1; box-sizing: border-box; display: flex; justify-content: center; align-items: center;">
+                <img src="/media/textless_logo.png" style="height: 3rem;">
+            </div>
+        </header>
+        <div style="margin-left: 60rem; margin-right: auto; padding-left: 24px; padding-right: 12px; max-width: 1440px;">
+            <div>
+                <p style="font-size: 24px;">Thank you for enrolling</p>
+            </div>
+            <div>
+                <p style="font-size: 18px; margin-bottom: 5px;">We need some more information to open your account</p>
+            </div>
+            <a style="font-size: 14px; padding-left: 10px;" href="/login">Already enrolled? Sign in</a>
+            <div id="registration" style="font-size: .875rem; text-align: left; margin-top: 20px;">
+                <form id="registrationForm">
+                    <table>
+                        <tr>
+                            <td>First Name</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-bottom: 1.125rem"><input type="text" name="firstName" id="firstName" size="35"/></td>
+                        </tr>
+                        <tr>
+                            <td>Last Name</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-bottom: 1.125rem"><input type="text" name="lastName" id="lastName" size="35"/></td>
+                        </tr>
+                        <tr>
+                            <td>Username</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-bottom: 1.125rem"><input type="text" name="usernameReg" id="usernameReg" size="35"/></td>
+                        </tr>
+                        <tr>
+                            <td>Password</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-bottom: 1.125rem"><input type="password" name="passwordReg" id="passwordReg" size="35"/></td>
+                        </tr>    
+                        <tr>
+                            <td>Confirm Password</td>
+                        </tr>
+                        <tr>
+                            <td style="padding-bottom: 1.125rem"><input type="password" name="passwordConf" id="passwordConf" size="35"/></td>
+                        </tr>
+                    </table>
+                    <div id="status" style="font-size: .875rem; text-align: left;"></div>
+                    <div style="margin: 0px auto; max-width: 50rem;">
+                        <input style="background-color: #5214cc; color: #8c8e90; font-size:1.5rem; font-weight: 600; width: 25%;" type="submit" name="submit" value="Sign Up" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </body>
+</html>

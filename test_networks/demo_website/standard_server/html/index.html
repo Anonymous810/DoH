@@ -1,0 +1,170 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Floof, Beans, Claws, Whiskers | Purrrsuit Online | Purrrsuit.com</title>
+    </head>
+    <body style="margin: 0px;"> 
+        
+        <!--Top bar-->
+        <div style="max-width: 75rem; margin: 0px auto">
+            <div>
+                <img style="width: 186px; height: 36px;" src="/media/purple_text_logo.png" />
+            </div>
+            <div>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px">Checking</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Savings & CDs</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Credit cards</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Home Loans</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Auto</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Investing by J. P. Meowgan</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Education & goals</a>
+                <a onMouseOver="this.style.color='#5214cc'" onMouseOut="this.style.color='#101820'" style="font-size: 16px; color:#101820; font-family: 'Open Sans','Helvetica Neue',helvetica,arial,sans-serif; margin-right: 25px" >Travel</a>
+            </div>
+        </div>
+    
+        <!--The main part of the page containing the log in prompt-->
+        <div style="height: 25rem; background-image: url('/media/cats'); background-size: 100% auto; background-position: center top; background-repeat: no-repeat; background-attachment: fixed; align-items: center; justify-content: space-around; margin-bottom: 1rem; min-height: 22rem">
+            <div style="margin: 0px auto; max-width: 100rem; justify-content: space-between; align-items: center; display: flex; padding-top: 20px">
+                <div>
+                    <img style="height: 15rem;" src="/media/cover_card.png">
+                </div>
+                <div>
+                    <h2 style="font-size: 3.25rem; line-height: 3rem; font-weight: 600; padding-bottom: 1rem; color: #FFF; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000">Earn <b>75,000</b> bonus treats</h2>
+                    <p style="font-size: 1.25rem; text-wrap: auto; line-height: 1.5rem; font-weight: 400; color: #FFF; padding-bottom: 1rem; text-shadow:-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000">Plus, earn 5x treats on Purrrsuit TravelPlus℠, 3x on dining, and more. Terms apply.</p>
+                </div>
+                <div style="background-color: #FFFFFF; border: #CCC; border-radius: 5px; width: 21.25em; height: 18em; padding: .6em 0; right: 1em">
+                    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+                    <script type="text/javascript">
+                        $(document).ready(() => {
+                            $("#loginForm").on("submit", (event) => {
+                                event.preventDefault();
+                    
+                                if ($("#username").val() === ""){
+                                    $("#loginStatus").html("Username cannot be empty");
+                                    $("#loginStatus").css({"color": "red", "visibility": "visible"});
+                                }else if ($("#password").val() === ""){
+                                    $("#loginStatus").html("Password cannot be empty");
+                                    $("#loginStatus").css({"color": "red", "visibility": "visible"});
+                                }else{
+                                    var loginData = $("#loginForm").serialize();
+                                    console.log(loginData);
+                                    $.post("login", loginData, (data) => {
+                                        console.log(data);
+                                        if (data.search("Success") != -1){
+                                            location.href = "/home";
+                                        }else{
+                                            $("#loginStatus").html("Invalid credentials");
+                                            $("#loginStatus").css({"color": "red", "visibility": "visible"});
+                                        }
+                                    });
+                                }
+                            });
+                        });
+                    </script>
+                    <h2 style="font-size: 1.5rem; color: #414042; font-weight: 400; height: 32px; margin: 1.5rem 1em .313rem 1em;">Welcome</h2>
+                    <div id="loginStatus" style="font-size: .875rem; text-align: left; padding: 0 1em 0 1em; visibility: hidden;"></div>
+                    <div id="login" style="font-size: .875rem; text-align: left; color: #717171; padding: 0 1em 0 1em">
+                        <form id=loginForm>
+                            <div>Username</div>
+                            <div style="padding-bottom: 1.125rem" ><input type="text" id="username" name="username" size="35"/></div>
+                            <div>Password</div>
+                            <div style="padding-bottom: 1.125rem"><input type="password" id="password" name="password" size="35"/></div>
+                            <div><input style="background-color: #5214cc; font-size:1.5rem; font-weight: 600; width: 100%; height: auto; color: #8c8e90" type="submit" name="submit" value="Sign in" /></div>
+                        </form>
+                    </div>
+                    <a style="font-size: .75rem; font-weight: 400; color: #0060f0; margin: .25rem 1em 0 1em" href="/registration">Sign Up</a>
+                </div>
+            </div>
+        </div>
+        
+        <!--The carousel stand in-->
+        <h3 style="font-size: 2.25rem; line-height: 3rem; font-weight: 600; color: #414042; text-align: center">Choose what's right for you</h3>
+        <div style="margin: 0px auto 20px auto; max-width: 100rem;">
+            <div>
+                <ul id="CarouselRowOne" style="display: flex; list-style-type: none;">
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/buisness.jpg" style="width: 63px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Buisness</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/credit.jpg" style="width: 72px; height: 40px; padding: 16px 0px">
+                        <div style="text-align: center; color: #005EB8">Credit cards</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/check.jpg" style="width: 72px; height: 36px; padding: 18px 0px">
+                        <div style="text-align: center; color: #005EB8">Checking</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/travel.jpg" style="width: 72px; height: 58px; padding: 7px 0px">
+                        <div style="text-align: center; color: #005EB8">Travel</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/savings.jpg" style="width: 72px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Savings</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/home.jpg" style="width: 72px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Home loans</div>
+                    </li>
+                </ul>
+                <ul id="CarouselRowTwo" style="display: none; list-style-type: none;">
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/auto.jpg" style="width: 72px; height: 54px; padding: 9px 0px">
+                        <div style="text-align: center; color: #005EB8">Auto</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/invest.svg" style="width: 72px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Investments</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/commercial.jpg" style="width: 72px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Commercial</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/meeting.jpg" style="width: 72px; height: 40px; padding: 16px 0px">
+                        <div style="text-align: center; color: #005EB8">Schedule a meeting</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/score.svg" style="width: 72px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Free credit Score</div>
+                    </li>
+                    <li style="width: 266px; text-align: center;">
+                        <img src="/media/buisness.jpg" style="width: 63px; height: 72px;">
+                        <div style="text-align: center; color: #005EB8">Buisness</div>
+                    </li>
+                </ul>
+            </div>
+            <div style="justify-content: center; display: flex;">
+                <script>
+                    function changePage(){
+                        console.log("Here");
+                        var rowOne = document.getElementById("CarouselRowOne");
+                        var rowTwo = document.getElementById("CarouselRowTwo");
+                        if (rowOne.style.display == "flex"){
+                            rowOne.style.display = "none";
+                            rowTwo.style.display = "flex";
+                        }else{
+                            rowOne.style.display = "flex";
+                            rowTwo.style.display = "none";
+                        }
+                    } 
+                </script>
+                <button style="background-image: url('/media/left_arrow.png'); width: 24px; height: 24px; background-color: #FFF; border: none; padding: 10px;" onclick="changePage()"></button>
+                <div style="width: 25px;"></div>
+                <button style="background-image: url('/media/right_arrow.png'); width: 24px; height: 24px; background-color: #FFF; border: none; padding: 10px;" onclick="changePage()"></button>
+            </div>
+        </div>
+
+        <!--Random text boxes on the bottom of the page-->
+        <div style="display: flex; justify-content: space-between; margin: 0px auto; max-width: 100rem;">
+            <img style="border-color: #CCC; border-radius: 5px; border-width: 1px; border-style: solid" src="/media/credit_card.jpg">
+            <img style="border-color: #CCC; border-radius: 5px; border-width: 1px; border-style: solid" src="/media/buisness_card.jpg">
+            <img style="border-color: #CCC; border-radius: 5px; border-width: 1px; border-style: solid" src="/media/banking_card.jpg">
+        </div>
+
+        <div style="margin: 40px auto 0px auto; max-width: 100rem;">
+            <hr style="color: #eceff1;">
+        </div>
+   </body>
+</html>
+

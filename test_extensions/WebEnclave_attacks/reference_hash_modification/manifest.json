@@ -1,0 +1,20 @@
+{
+    "manifest_version": 3,
+    "name": "Refernce Hash Modification",
+    "version": "7.8.9",
+    "description": "An extension that disables WebEnclave for a targeted enclave",
+
+    "permissions": ["scripting", "declarativeNetRequest", "declarativeNetRequestFeedback"],
+    "host_permissions": ["https://*/*"],
+    "action": {
+        "deault_title": "This is fine"
+    },
+   "background": {
+       "service_worker": "background.js"
+   },
+   "content_scripts": [{
+       "matches": ["https://172.20.0.6/"],
+       "run_at": "document_start",
+       "js": ["race.js"]
+   }]
+}

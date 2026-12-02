@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Conditional Replace",
+    "version": "5.6.7",
+    "description": "This extension copies enclave HTML off page before WebEnclave runs then waits until after WebEnclave finishes execution to replace its enclaves",
+
+    "permissions": ["scripting"],
+    "host_permissions": ["https://*/*"],
+    "action": {
+        "deault_title": "The waiting game"
+    },
+   "content_scripts": [{
+       "matches": ["https://172.20.0.2/", "https://172.20.0.3/", "https://172.20.0.4/"],
+       "run_at": "document_end",
+       "js": ["race.js"]
+   }]
+}

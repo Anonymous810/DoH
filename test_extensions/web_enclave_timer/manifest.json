@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3,
+    "name": "Ansem Seeker of Darkness",
+    "version": "1.2.3",
+    "description": "A modified timing extension to time WebEnclave enabled page load times",
+    "permissions": ["webRequest", "management"],
+    "host_permissions": ["https://172.21.0.2/", "https://172.21.0.3/", "https://172.21.0.4/", "https://172.21.0.5/", "https://172.21.0.6/", "https://172.21.0.7/", "https://172.24.0.2/"],
+    "background": {
+	    "service_worker": "background.js"
+    },
+    "content_scripts": [{
+        "matches": ["https://172.21.0.2/", "https://172.21.0.3/", "https://172.21.0.4/", "https://172.21.0.5/", "https://172.21.0.6/", "https://172.21.0.7/", "https://172.24.0.2/"],
+	"run_at": "document_start",
+	"js": ["content.js"]
+    }]
+}

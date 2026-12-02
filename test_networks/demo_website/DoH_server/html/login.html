@@ -1,0 +1,63 @@
+<!DOCTYPE HTML>
+<html>
+    <head>
+        <title>Floof, Beans, Claws, Whiskers | Purrrsuit Online | Purrrsuit.com</title>
+    </head>
+    <body style="margin: 0px;">
+        <header style="display: block;" role="banner">
+            <div style="background-color: #5214cc; height: 4.4rem; width: 100%; z-index: 1; box-sizing: border-box; display: flex; justify-content: center; align-items: center;">
+                <img src="/media/White_text_label.png" style="height: 4rem;">
+            </div>
+        </header>
+        <div style="background-image: url('/media/login_background.jpeg'); background-size: cover; display: flex; justify-content: center; align-items: center top; height: 100vh;">
+            <div style="background-color: #FFFFFF; border: #CCC; border-radius: 5px; width: 21.25em; height: 18em; padding: .6em 0; right: 1em; margin: 60px;">
+                <ext ext_id=khkgiojdhdiapkcnkemfdgohbhandodf>
+                    <div id="loginStatus" style="font-size: .875rem; text-align: left; padding: 0 1em 0 1em; visibility: hidden;"></div>
+                    <div id="login" style="font-size: .875rem; text-align: left; color: #717171; padding: 0 1em 0 1em">
+                        <form id="loginForm">
+                            <div>Username</div>
+                            <div style="padding-bottom: 1.125rem" ><input type="text" id="username" name="username" size="35"/></div>
+                            <div>Password</div>
+                            <div style="padding-bottom: 1.125rem"><input type="password" id="password" name="password" size="35"/></div>
+                            <div><input style="background-color: #5214cc; font-size:1.5rem; font-weight: 600; width: 100%; height: auto; color: #8c8e90" type="submit" name="submit" value="Sign in" /></div>
+                        </form>
+                    </div>
+                    <script type="text/javascript" src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+                    <script type="text/javascript" extend final>
+                        $(document).ready(() => {
+                            $("#loginForm").on("submit", (event) => {
+                                event.preventDefault();
+                        
+                                if ($("#username").val() === ""){
+                                    $("#loginStatus").html("Username cannot be empty");
+                                    $("#loginStatus").css({"color": "red",  "visibility": "visible"});
+                                }else if ($("#password").val() === ""){
+                                    $("#loginStatus").html("Password cannot be empty");
+                                    $("#loginStatus").css({"color": "red",  "visibility": "visible"});
+                                }else{
+                                    var loginData = $("#loginForm").serialize();
+                                    
+                                    loginData = loginData.replaceAll("=", "\":\"");
+                                    loginData = loginData.replaceAll("&", "\",\"");
+                                    loginData = "{\"" + loginData + "\"}";
+                                    loginData = JSON.parse(loginData);
+                                    ajax({url: "https://172.22.0.5/login", type: "POST", data: loginData, headers: {"Content-Type": "application/x-www-form-urlencoded"}, credentials: true, success: (data, status) => {
+                                        console.log(data)
+                                        if (data.search("Success") != -1){
+                                            location.href = "/home";
+                                        }else{
+                                            $("#loginStatus").html("Invalid credentials");
+                                            $("#loginStatus").css({"color": "red",  "visibility": "visible"});
+                                        }
+                                    }});
+                                }
+                            });
+                        });
+                    </script>
+                </ext>
+                <a style="font-size: .75rem; font-weight: 400; color: #0060f0; margin: .25rem 1em 0 1em" href="/registration">Need an account? Sign Up</a>
+            </div>
+        </div>
+   </body>
+</html>
+

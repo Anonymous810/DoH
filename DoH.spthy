@@ -1,0 +1,97 @@
+theory DoH
+begin
+
+builtins: hashing, symmetric-encryption
+
+
+rule HTTPsGET[role="Browser"]:
+  []
+  --[HTTPS_GET($tab, $server)]->
+  [TLS1($tab, $server)]
+  
+
+rule HTTPsResponse[role="Server"]:
+  let 
+    encryptedHTML = senc(~sensitiveData, ~extensionKey)
+    HTMLmac = h(encryptedHTML, ~extensionKey)
+  in
+  [Fr(~extensionKey), Fr(~sensitiveData), TLS1($tab, $server)]
+  --[HTTPS_Response($tab, $server, encryptedHTML, ~extensionKey, HTMLmac, ~sensitiveData)]->
+  [TLS2($tab, $server, encryptedHTML, HTMLmac, ~extensionKey)]
+  
+
+rule ReceiveResponse[role="Browser"]:
+  [TLS2($tab, $server, encryptedHTML, HTMLmac, ~extensionKey)]
+  --[ResponseReceived($tab, $server, $extension, encryptedHTML, ~extensionKey, sdec(encryptedHTML, ~extensionKey))]->
+  [WebRequest($extension, $tab, ~extensionKey), EncryptedHTML(encryptedHTML, HTMLmac, $extension), Page($tab, encryptedHTML), Out(<$tab, $extension, encryptedHTML>)]
+  
+  
+rule ReceiveKey[role="Extension"]:
+  [WebRequest($extension, $tab, ~extensionKey)]
+  --[KeyReceived($tab, $extension, ~extensionKey)]->
+  [ExtensionKey($extension, $tab, ~extensionKey)]  
+  
+  
+rule InjectContentScript[role="Extension"]:
+  [Page($tab, HTML)]
+  --[InjectedContentScript($tab, $extension, HTML)]->
+  [InjectedPage($tab, $extension, HTML)]
+
+
+rule DecryptHTML[role="Extension"]:
+  let
+    sensitiveData = sdec(encryptedHTML, ~extensionKey)
+  in
+  [InjectedPage($tab, $extension, encryptedHTML), EncryptedHTML(encryptedHTML, HTMLmac, $extension), ExtensionKey($extension, $tab, ~extensionKey)]
+  --[
+     Eq(h(encryptedHTML, ~extensionKey), HTMLmac),
+     DecryptHTML($tab, $extension, encryptedHTML, sensitiveData, ~extensionKey)]->
+  [HTML($tab, sensitiveData)]
+
+
+restriction Equality:
+	"All x y #i. Eq(x,y)@i ==> x=y"  // for MAC CHECKS
+
+
+lemma TLS_Sanity:
+  exists-trace
+  " Ex Tab Server Extension Encrypted Data Key #i.
+      ResponseReceived(Tab, Server, Extension, Encrypted, Key, Data) @i
+  "  
+
+lemma ExtensionSanity:
+  exists-trace
+  " Ex Tab Extension Encrypted Data Key #i.
+      DecryptHTML(Tab, Extension, Encrypted, Data, Key) @i
+  "
+  
+lemma DataConfidentiality:
+  exists-trace
+  " not (Ex Tab Server Extension Ciphertext Key Data #i.
+      ResponseReceived(Tab, Server, Extension, Ciphertext, Key, Data) @i
+      & (Ex #j. K(Data) @j))
+  "
+  
+lemma integrity:
+  exists-trace
+  " not (Ex Tab Server Extension Ciphertext MaliciousText MAC Data MaliciousData Key #i #j.
+           HTTPS_Response(Tab, Server, Ciphertext, Key,  MAC, Data) @i 
+           & DecryptHTML(Tab, Extension, MaliciousText, Key, MaliciousData) @j
+           & i < j
+           & not (Ex #k. K(Key) @k)
+    )
+  "
+
+lemma key_secrecy:
+  exists-trace
+  " not (Ex Tab Server Ciphertext Key MAC Data #i #j.
+           HTTPS_Response(Tab, Server, Ciphertext, Key, MAC, Data) @i
+           & K(Key) @j
+    )
+  "
+  
+end
+
+
+
+

@@ -1,0 +1,14 @@
+{
+    "manifest_version": 3,
+    "name": "Sora",
+    "version": "9.9.9",
+    "description": "A simple endpoint to evaluate onCompleted performance",
+    "permissions": ["webRequest"],
+    "host_permissions": ["https://172.24.0.2/"],
+    "background": {
+	    "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": ""
+    }
+}

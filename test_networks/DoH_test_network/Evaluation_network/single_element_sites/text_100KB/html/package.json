@@ -1,0 +1,12 @@
+{
+    "name": "Server 1 (Single 100KB element)",
+    "version": "4.29.26",
+    "description": "A simple web server with a single 100KB encryted div element",
+    "main": "app.js",
+    "dependencies": {
+        "crypto": "",
+	"express": "",
+	"fs": "",
+	"https": ""
+    }
+}

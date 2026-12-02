@@ -1,0 +1,8 @@
+{
+    "manifest_version": 3,
+    "name": "Benign test",
+    "version": "9.9.9",
+    "description": "An extension to check the anti-spoof functionality doesnt interfere with normal operations",
+    "host_permissions": ["<all_urls>"],
+    "key": "MIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEAzna9RVeIPonxi0mK3fhdmehN9DZp+8PM10vir/+2jDzt8rdS5SYfMwrLlMpI7A0epIb1YtnLph5qGgzOtb46HCdjt6qzitDhap/nxugU6/FdX5w0U9IlA+M5Mmqn3IFEtav5lB1icDHP1Ky0jEUD6Gay67KnqgRFT1LuNj+jXsLEoze7sByBxhs1VyjA+5aKpFxVdWGSAsU4eaEMcngq1bb/sfWlkPvEkZEs0q+7Lp/kckZQnivqV1pqF2rqB2xM1Zo5FAwQwlY5IWRISJpPvSAXifozpNpWpcB66TMPVrfu0brFpUlRkEJoaF9QAUnkZbX/82NZTIXiuLy0nEOt9XP5BgigbkKO6v6or0spWIOyI9j+CI5EQDP0zpZ+VZRZDPVfPJUJQSoIpc1mn2NzDJu/cB/c3l+IgLocb7zgX+5AzLa6gWYZ8eF9bSuh1r4QmG8gD570zdd/4n4LKOPT53ugYr96ln3rrroq0ye3cjFt9Y0K/0JCQMDSVyW7jNOSdYnXzIjeFC2Y2bc5cmtOkd1w1IgDFZOY1E4EbFg82hhVdXVoTbcqHzO2ITY6B6JnSxJXJWfc2EtKbJw8fcOE4Zm2JnmbjPMvY+IFbVRJp1bcy6Era285adA+RPLc2Kk7UDCAyGUv/BjsHZGrxc4MUSlisEqZZ8HBX3j3axszh+UCAwEAAQ=="
+}

@@ -1,0 +1,22 @@
+{
+    "manifest_version": 3,
+    "name": "decNetReq Tester",
+    "version": "9.9.9",
+    "description": "An extension to test whether the declarative net request API can modify the ExtKeys header",
+
+    "permissions": ["scripting", "declarativeNetRequest", "declarativeNetRequestFeedback"],
+    "host_permissions": ["https://*/*"],
+    "action": {
+        "deault_title": "This is fine"
+    },
+   "background": {
+       "service_worker": "background.js"
+   },
+   "declarative_net_request" : {
+       "rule_resources" : [{
+           "id": "ruleset_1",
+           "enabled": false,
+           "path": "rules.json"
+        }]
+   }
+}

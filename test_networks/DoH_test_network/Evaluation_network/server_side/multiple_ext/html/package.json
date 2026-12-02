@@ -1,0 +1,12 @@
+{
+    "name": "Server 1 (Multiple extensions)",
+    "version": "4.29.26",
+    "description": "A simple web server to effect how the number of unique extensions impacts server performance",
+    "main": "app.js",
+    "dependencies": {
+        "crypto": "",
+	"express": "",
+	"fs": "",
+	"https": ""
+    }
+}

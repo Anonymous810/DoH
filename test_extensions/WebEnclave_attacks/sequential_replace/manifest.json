@@ -1,0 +1,17 @@
+{
+    "manifest_version": 3,
+    "name": "Sequential Replace",
+    "version": "6.7.8",
+    "description": "A simple extension that scans a page for the '<web-enclave>' tag and changes it to a '<div>'",
+
+    "permissions": ["scripting"],
+    "host_permissions": ["https://*/*"],
+    "action": {
+        "deault_title": "This is fine"
+    },
+   "content_scripts": [{
+       "matches": ["https://172.20.0.2/", "https://172.20.0.3/", "https://172.20.0.4/"],
+       "run_at": "document_start",
+       "js": ["race.js"]
+   }]
+}

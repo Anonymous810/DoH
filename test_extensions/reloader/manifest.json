@@ -1,0 +1,18 @@
+{
+    "manifest_version": 3,
+    "name": "reloader",
+    "version": "1.2.3",
+    "description": "An auxiliary extension to automate page reloading to ease DoH testing",
+    "host_permissions": ["https://172.24.0.2/"],
+    "background": {
+	    "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "The key to success"
+    },
+    "content_scripts": [{
+        "matches": ["https://172.24.0.2/"],
+	"run_at": "document_start",
+	"js": ["content.js"]
+    }]
+}

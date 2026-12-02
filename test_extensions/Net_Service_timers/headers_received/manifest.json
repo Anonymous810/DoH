@@ -1,0 +1,14 @@
+{
+    "manifest_version": 3,
+    "name": "Donald",
+    "version": "7.7.7",
+    "description": "A simple endpoint to evaluate onHeadersReceived performance",
+    "permissions": ["webRequest"],
+    "host_permissions": ["https://172.24.0.2/"],
+    "background": {
+	    "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": ""
+    }
+}

@@ -1,0 +1,67 @@
+version: "2"
+services:        
+    web_server:
+        container_name: Number_of_Enclaves
+        build:
+            context: ./node_server
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            enclave_net:
+                ipv4_address: 172.20.0.2
+        ports:
+            - 443
+        
+    web_server_2:
+        container_name: Size_of_Enclave
+        build:
+            context: ./node_server_2
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            enclave_net:
+                ipv4_address: 172.20.0.3
+        ports:
+            - 443
+            
+    mysql_db:
+        container_name: Demo_db
+        build:
+            context: ./mysql_db
+        networks:
+            enclave_net:
+                ipv4_address: 172.20.0.5
+        ports:
+            - 3306
+            
+    web_server_3:
+        container_name: Realistic_Server
+        build:
+            context: ./realistic_server
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            enclave_net:
+                ipv4_address: 172.20.0.4
+        ports:
+            - 443
+        depends_on:
+            - mysql_db
+            
+    web_server_4:
+        container_name: Percision_Replace
+        build:
+            context: ./node_server_3
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            enclave_net:
+                ipv4_address: 172.20.0.6
+        ports:
+            - 443
+                    
+networks:
+    enclave_net:
+        ipam:
+            config:
+                - subnet: 172.20.0.0/16

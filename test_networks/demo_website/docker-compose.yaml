@@ -1,0 +1,61 @@
+version: "2"
+services:
+    mysql_db:
+        container_name: User_db
+        build:
+            context: ./mysql_db
+        networks:
+            test_net:
+                ipv4_address: 172.22.0.2
+        ports:
+            - 3306
+            
+    baseline_server: 
+        container_name: Web_Server_0
+        build:
+            context: ./standard_server
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            test_net:
+                ipv4_address: 172.22.0.3
+        ports:
+            - 443
+        depends_on:
+            - mysql_db
+                    
+    standard_server:
+        container_name: Web_Server_1
+        build:
+            context: ./enclave_server
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            test_net:
+                ipv4_address: 172.22.0.4
+        ports:
+            - 443
+        depends_on:
+            - mysql_db
+            
+    web_server:
+        container_name: Web_Server_2
+        build:
+            context: ./DoH_server
+        working_dir: /home/node/app
+        command: "node /home/node/app/common.js"
+        networks:
+            test_net:
+                ipv4_address: 172.22.0.5
+        ports:
+            - 443
+        depends_on:
+            - mysql_db
+                  
+            
+networks:
+    test_net:
+        ipam:
+            config:
+                - subnet: 172.22.0.0/16
+                
