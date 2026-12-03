@@ -197,7 +197,7 @@ This will roll the tools back to the original version of the tools used when imp
 
 In your Chromium build's `src` directory, run:
 
-    git checkout 19ad5ff1dadeffd5338fe26282d6aaad31c898ad
+    git checkout dd300786a58e9cb12de537f6979ba7ab018ab93b
 
 This will revert the repository to the commit used when implementing DoH. Along with this, you will also need to update Chromium's dependencies. For this, first run:
 
